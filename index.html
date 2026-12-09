@@ -299,6 +299,599 @@
     }
 
     footer { text-align: center; padding: 4rem 0; color: var(--text-light); font-size: 0.85rem; }
+
+/* =========================================================
+   HOMEPAGE REFRESH
+   Scoped to #home so the other tabs retain their styling.
+   ========================================================= */
+
+/* Hero / introduction */
+#home .home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin: 2rem 0 1.75rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid rgba(78, 42, 132, 0.12);
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 90% 12%, rgba(242, 169, 0, 0.15), transparent 35%),
+        linear-gradient(135deg, #ffffff 0%, #f6efff 100%);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+#home .home-hero::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -100px;
+    bottom: -160px;
+    border: 1px solid rgba(78, 42, 132, 0.10);
+    border-radius: 50%;
+    box-shadow: 0 0 0 25px rgba(78, 42, 132, 0.025),
+                0 0 0 50px rgba(78, 42, 132, 0.025);
+    pointer-events: none;
+}
+
+#home .home-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+#home .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 750;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+}
+
+#home .hero-kicker::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(242, 169, 0, 0.15);
+}
+
+#home .home-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 3.8rem);
+    color: var(--primary);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-align: left;
+    margin: 0 0 0.8rem;
+}
+
+#home .hero-headline {
+    color: var(--text);
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 0.9rem;
+}
+
+#home .hero-description {
+    max-width: 590px;
+    color: var(--text-light);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin: 0 0 1.5rem;
+}
+
+#home .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+#home .home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.75rem 1.2rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.93rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#home .home-button:hover { transform: translateY(-2px); }
+
+#home .home-button-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 7px 18px rgba(78, 42, 132, 0.20);
+}
+
+#home .home-button-primary:hover {
+    background: #60369b;
+    box-shadow: 0 10px 22px rgba(78, 42, 132, 0.25);
+}
+
+#home .home-button-secondary {
+    background: white;
+    color: var(--primary);
+    border: 1px solid rgba(78, 42, 132, 0.18);
+}
+
+#home .home-button-secondary:hover { background: #f5effc; }
+
+#home .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+#home .hero-meta span {
+    color: var(--text-light);
+    font-size: 0.78rem;
+    font-weight: 650;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid rgba(78, 42, 132, 0.13);
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+}
+
+/* Hero photograph */
+#home .hero-photo-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+#home .hero-photo-frame {
+    width: min(100%, 265px);
+    aspect-ratio: 1;
+    padding: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #8660b3, var(--accent));
+    box-shadow: 0 12px 32px rgba(78, 42, 132, 0.18);
+}
+
+#home .home-hero-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: none;
+}
+
+#home .hero-photo-caption {
+    margin: 1rem 0 0;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Shared homepage sections */
+#home .home-section {
+    background: var(--card-bg);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    border-radius: 20px;
+    border: 1px solid rgba(78, 42, 132, 0.09);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+#home .home-section::after { content: none; }
+#home .home-section-heading { margin-bottom: 1.5rem; }
+
+#home .section-eyebrow {
+    color: #8765a8;
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 0.45rem;
+}
+
+#home .home-section-heading h2,
+#home .featured-project-content h2 {
+    color: var(--primary);
+    font-size: clamp(1.45rem, 3vw, 1.8rem);
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    border: none;
+    padding: 0;
+    margin: 0 0 0.65rem;
+}
+
+#home .section-intro {
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0;
+    font-size: 0.97rem;
+}
+
+/* Research interest cards */
+#home .interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+#home .interest-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.35rem;
+    min-width: 0;
+    min-height: 220px;
+    background: linear-gradient(145deg, #ffffff, #faf7ff);
+    border: 1px solid rgba(78, 42, 132, 0.12);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#home .interest-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(78, 42, 132, 0.35);
+    box-shadow: 0 12px 24px rgba(78, 42, 132, 0.09);
+}
+
+#home .interest-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 1.05rem;
+    border-radius: 12px;
+    background: rgba(78, 42, 132, 0.09);
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+#home .interest-card h3 {
+    color: var(--primary);
+    font-size: 1.08rem;
+    margin: 0 0 0.55rem;
+}
+
+#home .interest-card p {
+    color: var(--text-light);
+    font-size: 0.91rem;
+    line-height: 1.65;
+    margin: 0 0 1rem;
+}
+
+#home .interest-card-link {
+    margin-top: auto;
+    color: var(--primary);
+    font-size: 0.84rem;
+    font-weight: 750;
+}
+
+/* Featured Graph SAR project */
+#home .featured-project-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+}
+
+#home .featured-project-content { padding: clamp(1.5rem, 3vw, 2.4rem); }
+
+#home .project-kicker {
+    display: inline-block;
+    color: #805ca3;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+}
+
+#home .featured-project-content h2 { margin-bottom: 0.4rem; }
+
+#home .project-subtitle {
+    color: var(--text-light);
+    font-size: 1rem;
+    font-weight: 650;
+    margin: 0 0 1.1rem;
+}
+
+#home .featured-project-content p.project-description {
+    color: var(--text-light);
+    font-size: 0.94rem;
+    line-height: 1.75;
+    margin: 0 0 0.9rem;
+}
+
+#home .project-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.1rem 0 1.3rem;
+}
+
+#home .project-facts span {
+    display: inline-block;
+    padding: 0.4rem 0.65rem;
+    background: rgba(78, 42, 132, 0.07);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+#home .featured-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.2rem;
+}
+
+#home .project-action {
+    display: inline-block;
+    padding: 0.65rem 0.95rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#home .project-action:hover {
+    background: #68449b;
+    transform: translateY(-2px);
+}
+
+#home .project-action-secondary {
+    background: rgba(78, 42, 132, 0.09);
+    color: var(--primary);
+}
+
+#home .project-action-secondary:hover { background: rgba(242, 169, 0, 0.22); }
+
+/* Decorative graph network illustration */
+#home .featured-project-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 1.5rem;
+    background: linear-gradient(145deg, #f1eafa, #faf7ff);
+    border-left: 1px solid rgba(78, 42, 132, 0.09);
+}
+
+#home .visual-label {
+    align-self: flex-start;
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin: 0 0 0.8rem;
+}
+
+#home .featured-project-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 470px;
+}
+
+#home .visual-caption {
+    max-width: 400px;
+    color: var(--text-light);
+    text-align: center;
+    font-size: 0.77rem;
+    line-height: 1.55;
+    margin: 0.85rem 0 0;
+}
+
+/* Academic journey */
+#home .journey-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+#home .journey-step {
+    padding: 1.2rem;
+    border-left: 3px solid var(--accent);
+    background: rgba(78, 42, 132, 0.035);
+    border-radius: 0 12px 12px 0;
+}
+
+#home .journey-number {
+    display: block;
+    color: #9979b5;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.55rem;
+}
+
+#home .journey-step h3 {
+    color: var(--primary);
+    font-size: 1rem;
+    line-height: 1.35;
+    margin: 0 0 0.55rem;
+}
+
+#home .journey-step p {
+    color: var(--text-light);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Personal research statement */
+#home .home-motivation {
+    margin-top: 1.6rem;
+    padding: 1.35rem 1.5rem;
+    background: linear-gradient(110deg, rgba(78, 42, 132, 0.07), rgba(242, 169, 0, 0.08));
+    border-radius: 14px;
+    border-left: 4px solid var(--primary);
+}
+
+#home .home-motivation p {
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0 0 0.75rem;
+}
+
+#home .home-motivation a {
+    color: var(--primary);
+    font-size: 0.88rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+#home .home-motivation a:hover { text-decoration: underline; }
+
+/* Contact strip */
+#home .home-contact-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.5rem;
+    border-radius: 18px;
+    background: var(--primary);
+    color: white;
+}
+
+#home .home-contact-strip h2 {
+    color: white;
+    border: none;
+    padding: 0;
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+}
+
+#home .home-contact-strip p {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+#home .home-contact-strip a {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    background: white;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 750;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#home .home-contact-strip a:hover {
+    background: #fff1c9;
+    transform: translateY(-2px);
+}
+
+/* Accessibility and responsive layout */
+#home a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    #home .home-hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    #home .home-hero-copy {
+        align-items: center;
+        text-align: center;
+    }
+
+    #home .home-hero h1 { text-align: center; }
+
+    #home .hero-photo-column {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #home .hero-photo-frame { width: 190px; }
+    #home .interest-grid { grid-template-columns: 1fr; }
+    #home .interest-card { min-height: unset; }
+    #home .featured-project-section { grid-template-columns: 1fr; }
+
+    #home .featured-project-visual {
+        border-left: none;
+        border-bottom: 1px solid rgba(78, 42, 132, 0.09);
+    }
+
+    #home .journey-grid { grid-template-columns: 1fr; }
+    #home .home-contact-strip {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    #home .home-hero { padding: 1.3rem; }
+
+    #home .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #home .home-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #home .hero-meta { justify-content: center; }
+    #home .featured-project-content { padding: 1.35rem; }
+    #home .featured-project-links { flex-direction: column; }
+    #home .project-action { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #home *,
+    #home *::before,
+    #home *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
     </style>
     </head>
     <body>
@@ -314,38 +907,353 @@
             <a onclick="showTab('contact')" id="link-contact">📞 Contact</a>
         </nav>
         <div id="home" class="tab-content active">
-            <header class="hero-header">
-                <img src="images/IMG_7028.jpeg" alt="Headshot of Nathan Carter" class="profile-pic" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-                
-                <div class="header-text-container">
-                    <h1>Nathan Carter</h1>
-                    <p class="subtitle" style="font-size: 1.2rem; color: var(--text-light); margin: 0.5rem 0;">PhD Applicant & Applied Mathematics Researcher</p>
-                    <p class="intro-text" style="max-width: 500px;">
-                        Welcome! I am an applied mathematician exploring continuous optimization, dynamical systems, and search theory—focusing on the theoretical frameworks that drive complex real-world modeling.
-                    </p>
-                    <div class="cta-buttons">
-                        <a href="images/CV.pdf" class="cv-button">Download Full CV</a>
-                        <a href="#research" class="secondary-button" onclick="showTab('research')">Explore Research</a>
-                    </div>
-                </div>
-            </header>
-        
-            <section class="highlights-grid">
-                <div class="highlight-card">
-                    <h3>Current Research</h3>
-                    <p>Member of the Optimization & Algorithmic Theory Laboratory, investigating continuous algorithms and stability models.</p>
-                </div>
-                <div class="highlight-card">
-                    <h3>Background</h3>
-                    <p>Former Software & DevOps Engineer with a strong foundation in computational mathematics and programming.</p>
-                </div>
-                <div class="highlight-card">
-                    <h3>Next Steps</h3>
-                    <p>Preparing for PhD programs focused on continuous modeling, search theory, and interdisciplinary math.</p>
-                </div>
-            </section>
+
+    <!-- HERO / INTRODUCTION -->
+    <header class="home-hero">
+        <div class="home-hero-copy">
+            <p class="hero-kicker">
+                Mathematics · Operations Research · Applied Mathematics
+            </p>
+
+            <h1>Nathan Carter</h1>
+
+            <p class="hero-headline">
+                Mathematics for real-world decisions.
+            </p>
+
+            <p class="hero-description">
+                I am a mathematics student and researcher interested in combining
+                probability, statistical modeling, and optimization to solve
+                complex problems under uncertainty and practical constraints.
+                My long-term goal is to develop mathematical and computational
+                tools for search theory, particularly applications in
+                search-and-rescue operations.
+            </p>
+
+            <div class="hero-actions">
+                <a href="images/CV.pdf"
+                   class="home-button home-button-primary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View My CV →
+                </a>
+
+                <a href="#research"
+                   class="home-button home-button-secondary"
+                   onclick="showTab('research'); return false;">
+                    Explore Research
+                </a>
+            </div>
+
+            <div class="hero-meta">
+                <span>Search Theory</span>
+                <span>Statistical Modeling</span>
+                <span>Optimization</span>
+            </div>
         </div>
-     <div id="about" class="tab-content">
+
+        <div class="hero-photo-column">
+            <div class="hero-photo-frame">
+                <img
+                    src="images/IMG_7028.jpeg"
+                    alt="Portrait of Nathan Carter"
+                    class="home-hero-photo">
+            </div>
+            <p class="hero-photo-caption">
+                Mathematics · James Madison University
+            </p>
+        </div>
+    </header>
+
+    <!-- RESEARCH INTERESTS -->
+    <section class="home-section interest-section">
+        <div class="home-section-heading">
+            <p class="section-eyebrow">Research Interests</p>
+            <h2>Where Mathematics Meets Decision-Making</h2>
+            <p class="section-intro">
+                I am particularly interested in mathematical approaches
+                that help us understand uncertainty, allocate limited
+                resources, and make better decisions in complex environments.
+            </p>
+        </div>
+
+        <div class="interest-grid">
+            <a href="#future-plans"
+               class="interest-card"
+               onclick="showTab('future-plans'); return false;">
+                <span class="interest-index">01</span>
+                <h3>Search Theory</h3>
+                <p>
+                    Developing mathematical models and search strategies
+                    for target detection and location problems. I am
+                    especially interested in search-and-rescue operations,
+                    sequential decision-making, and adapting search
+                    strategies as new information becomes available.
+                </p>
+                <span class="interest-card-link">Explore this interest →</span>
+            </a>
+
+            <a href="#future-plans"
+               class="interest-card"
+               onclick="showTab('future-plans'); return false;">
+                <span class="interest-index">02</span>
+                <h3>Probability &amp; Statistics</h3>
+                <p>
+                    Understanding uncertainty through probability,
+                    statistical inference, and quantitative modeling.
+                    I am interested in how incomplete observations and
+                    uncertainty in models influence the quality of
+                    resulting decisions.
+                </p>
+                <span class="interest-card-link">Explore this interest →</span>
+            </a>
+
+            <a href="#future-plans"
+               class="interest-card"
+               onclick="showTab('future-plans'); return false;">
+                <span class="interest-index">03</span>
+                <h3>Operations Research &amp; Optimization</h3>
+                <p>
+                    Designing mathematical and computational methods
+                    for resource allocation, constrained optimization,
+                    and complex decision problems where time, information,
+                    and available resources are limited.
+                </p>
+                <span class="interest-card-link">Explore this interest →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- FEATURED PROJECT: GRAPH SAR -->
+    <section class="home-section featured-project-section">
+        <div class="featured-project-content">
+            <span class="project-kicker">
+                Featured Class Research Project · MATH 358
+            </span>
+
+            <h2>Graph Clearing, Searching, &amp; Sweeping</h2>
+            <p class="project-subtitle">
+                Graph Theory in Search and Rescue
+            </p>
+
+            <p class="project-description">
+                How can graph theory help organize a search-and-rescue
+                operation? This project explores the mathematical
+                foundations of graph searching, sweeping, and clearing,
+                examining how network structures can represent search
+                environments and how previously cleared regions can
+                become vulnerable to re-contamination.
+            </p>
+
+            <p class="project-description">
+                I also explore several applications of graph theory
+                in search and rescue, including terrain-aware movement,
+                multi-searcher coordination, pursuit-evasion problems,
+                probabilistic search models, and resource-constrained
+                path planning.
+            </p>
+
+            <p class="project-description">
+                To connect these ideas with computational applications,
+                the presentation examines <strong>SAREnv</strong>,
+                an open-access framework for evaluating UAV-based
+                search-and-rescue algorithms. Using the framework's
+                example workflows, I compare five search trajectories:
+                Concentric, Greedy, Pizza, RandomWalk, and Spiral,
+                considering their performance under different
+                resource budgets.
+            </p>
+
+            <div class="project-facts">
+                <span>Graph Searching &amp; Clearing</span>
+                <span>UAV-Based Search</span>
+                <span>5 Search Trajectories</span>
+                <span>Computational Modeling</span>
+            </div>
+
+            <div class="featured-project-links">
+                <a href="images/Graph_SAR_paper.pdf"
+                   class="project-action"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Read Paper →
+                </a>
+
+                <a href="images/Graph_SAR_presentation.pdf"
+                   class="project-action project-action-secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Presentation
+                </a>
+
+                <a href="https://github.com/namurproject/SAREnv"
+                   class="project-action project-action-secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    SAREnv Repository
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative network illustration; not a simulation result. -->
+        <aside class="featured-project-visual">
+            <p class="visual-label">A Network-Based View of Search</p>
+
+            <svg
+                viewBox="0 0 520 340"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Illustrative graph network showing connected search locations and a highlighted search route">
+
+                <rect x="0" y="0" width="520" height="340" rx="18" fill="#f8f5fc"/>
+
+                <g stroke="#e5dcef" stroke-width="1">
+                    <path d="M40 0 V340 M90 0 V340 M140 0 V340 M190 0 V340 M240 0 V340 M290 0 V340 M340 0 V340 M390 0 V340 M440 0 V340 M490 0 V340"/>
+                    <path d="M0 40 H520 M0 90 H520 M0 140 H520 M0 190 H520 M0 240 H520 M0 290 H520"/>
+                </g>
+
+                <g stroke="#a996c2" stroke-width="2.5" stroke-linecap="round" fill="none">
+                    <path d="M65 85 L145 65 L225 105 L325 75 L425 115"/>
+                    <path d="M65 85 L105 170 L185 150 L225 105"/>
+                    <path d="M105 170 L165 260 L270 235 L350 275"/>
+                    <path d="M185 150 L270 235 L305 180 L390 195"/>
+                    <path d="M225 105 L305 180 L425 115"/>
+                    <path d="M390 195 L450 260 L350 275"/>
+                </g>
+
+                <path
+                    d="M65 85 L105 170 L185 150 L225 105 L305 180 L390 195 L450 260"
+                    stroke="#f2a900"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"/>
+
+                <g fill="#4e2a84">
+                    <circle cx="65" cy="85" r="7"/>
+                    <circle cx="145" cy="65" r="6"/>
+                    <circle cx="225" cy="105" r="7"/>
+                    <circle cx="325" cy="75" r="6"/>
+                    <circle cx="425" cy="115" r="6"/>
+                    <circle cx="105" cy="170" r="7"/>
+                    <circle cx="185" cy="150" r="7"/>
+                    <circle cx="305" cy="180" r="7"/>
+                    <circle cx="390" cy="195" r="7"/>
+                    <circle cx="165" cy="260" r="6"/>
+                    <circle cx="270" cy="235" r="7"/>
+                    <circle cx="350" cy="275" r="6"/>
+                </g>
+
+                <circle cx="450" cy="260" r="15" fill="none" stroke="#f2a900" stroke-width="3"/>
+                <circle cx="450" cy="260" r="7" fill="#4e2a84"/>
+
+                <g font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#4e2a84">
+                    <text x="24" y="28">SEARCH NETWORK</text>
+                    <text x="365" y="305">TARGET</text>
+                    <text x="24" y="319" fill="#9a7410">HIGHLIGHTED SEARCH ROUTE</text>
+                </g>
+            </svg>
+
+            <p class="visual-caption">
+                An illustrative network representation of connected
+                search locations. The project presentation includes
+                geospatial maps, probability heatmaps, and simulated
+                search trajectories.
+            </p>
+        </aside>
+    </section>
+
+    <!-- ACADEMIC JOURNEY -->
+    <section class="home-section journey-section">
+        <div class="home-section-heading">
+            <p class="section-eyebrow">My Academic Journey</p>
+            <h2>From Computation to Mathematical Research</h2>
+            <p class="section-intro">
+                My path toward mathematical research has been shaped
+                by experiences across computing, mathematics, and
+                interdisciplinary quantitative work.
+            </p>
+        </div>
+
+        <div class="journey-grid">
+            <div class="journey-step">
+                <span class="journey-number">01 / COMPUTATION</span>
+                <h3>Computational Foundations</h3>
+                <p>
+                    My previous experience as a Software and DevOps
+                    Engineer introduced me to the practical challenges
+                    of developing, implementing, and maintaining
+                    computational systems. That experience continues
+                    to influence my interest in computational
+                    mathematics and algorithm development.
+                </p>
+            </div>
+
+            <div class="journey-step">
+                <span class="journey-number">02 / MATHEMATICS</span>
+                <h3>Mathematical Foundations</h3>
+                <p>
+                    At James Madison University, I discovered a passion
+                    for mathematics and its ability to describe complex
+                    systems. My studies in mathematics, alongside
+                    minors in Computational Analytics and Data Analytics,
+                    have strengthened my interest in quantitative
+                    modeling and mathematical problem-solving.
+                </p>
+            </div>
+
+            <div class="journey-step">
+                <span class="journey-number">03 / RESEARCH</span>
+                <h3>Research and Future Directions</h3>
+                <p>
+                    Through research and coursework in optimization,
+                    statistical modeling, and graph theory, I have
+                    increasingly gravitated toward problems where
+                    mathematical methods can guide real-world decisions.
+                    I hope to continue developing these interests
+                    through doctoral study.
+                </p>
+            </div>
+        </div>
+
+        <div class="home-motivation">
+            <p>
+                What excites me most about applied mathematics is the
+                opportunity to take problems that are inherently
+                uncertain or difficult to navigate and develop
+                mathematical approaches that make them more manageable.
+                Search theory is the direction I am especially eager
+                to pursue, but I also see doctoral study as an
+                opportunity to discover new questions, broaden my
+                mathematical perspective, and develop tools that
+                extend across disciplines.
+            </p>
+
+            <a href="#future-plans"
+               onclick="showTab('future-plans'); return false;">
+                More about my future research plans →
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTACT / CLOSING -->
+    <div class="home-contact-strip">
+        <div>
+            <h2>Let's Connect</h2>
+            <p>
+                Interested in mathematics, optimization, search theory,
+                or interdisciplinary research? I would be glad to connect.
+            </p>
+        </div>
+
+        <a href="#contact"
+           onclick="showTab('contact'); return false;">
+            Get in Touch →
+        </a>
+    </div>
+
+</div>
+          <div id="about" class="tab-content">
         <section>
             <h2>About Me</h2>
             <p>
