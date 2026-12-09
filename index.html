@@ -226,6 +226,78 @@
         transform: translateY(-2px);
         box-shadow: 0 12px 26px rgba(78, 42, 132, 0.18);
     }
+    .class-projects-intro {
+        color: var(--text-light);
+        margin: 0 0 1.5rem;
+    }
+
+    .project-categories {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .project-category {
+        min-width: 0;
+        padding: 1.4rem;
+        border: 1px solid rgba(78, 42, 132, 0.12);
+        border-top: 4px solid var(--accent);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.78);
+    }
+
+    .project-category h3 {
+        color: var(--primary);
+        margin: 0 0 1rem;
+    }
+
+    .class-project-card h4 {
+        margin: 0 0 0.6rem;
+        color: var(--text);
+        font-size: 1.08rem;
+    }
+
+    .project-description {
+        min-height: 4.5rem;
+        margin: 0 0 1rem;
+        color: var(--text-light);
+    }
+
+    .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+
+    .document-link {
+        display: inline-block;
+        padding: 0.55rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(78, 42, 132, 0.1);
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .document-link:hover {
+        background: rgba(242, 169, 0, 0.22);
+        transform: translateY(-1px);
+    }
+
+    .document-link:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 768px) {
+        .project-categories {
+            grid-template-columns: 1fr;
+        }
+    }
+
     footer { text-align: center; padding: 4rem 0; color: var(--text-light); font-size: 0.85rem; }
     </style>
     </head>
@@ -238,7 +310,6 @@
             <a onclick="showTab('home')" id="link-home">🏠 Home</a>
             <a onclick="showTab('about')" id="link-about">🐾 About Me</a>
             <a onclick="showTab('research')" id="link-research">🔬 Research</a>
-            <a onclick="showTab('teaching')" id="link-teaching">📚 Teaching</a>
             <a onclick="showTab('future-plans')" id="link-future-plans">🌱 Future Plans</a>
             <a onclick="showTab('contact')" id="link-contact">📞 Contact</a>
         </nav>
@@ -395,23 +466,38 @@
                 </li>
             </ul>
         </section>
-    </div>
-    <div id="teaching" class="tab-content">
-            <section>
-                <h2>Teaching & Student Resources</h2>
-                <p>Welcome to my students! Below you will find resources, course materials, and office hour schedules.</p>
-        
-                <div class="teaching-item">
-                    <h3>Teaching Assistant</h3>
-                    <ul>
-                        <li><strong>MATH 205: Applied Calculus </strong> – Fall 2026 (Office Hours: Tue 3:00 PM - 5:00 PM, Thr 12:00 PM - 2:00 PM)</li>
-                    </ul>
+
+        <section id="class-research-projects">
+            <h2>Class Research Projects</h2>
+            <p class="class-projects-intro">[Add an introductory description of these class research projects here.]</p>
+
+            <div class="project-categories">
+                <div class="project-category">
+                    <h3>Optimization</h3>
+                    <div class="class-project-card">
+                        <h4>SLOP</h4>
+                        <p class="project-description">[Add a description of the SLOP project here.]</p>
+                        <div class="project-links">
+                            <a href="images/SLOP_paper.pdf" class="document-link" target="_blank" rel="noopener noreferrer" aria-label="View the SLOP research paper">View Paper</a>
+                            <a href="images/SLOP_presentation.pdf" class="document-link" target="_blank" rel="noopener noreferrer" aria-label="View the SLOP presentation">View Presentation</a>
+                        </div>
+                    </div>
                 </div>
-        
-                <h3>Teaching Philosophy</h3>
-                <p>I aim to bridge abstract mathematical concepts with practical computational applications, helping students develop strong analytical intuition.</p>
-            </section>
-        </div>
+
+                <div class="project-category">
+                    <h3>Graph Theory</h3>
+                    <div class="class-project-card">
+                        <h4>Graph SAR</h4>
+                        <p class="project-description">[Add a description of the Graph SAR project here.]</p>
+                        <div class="project-links">
+                            <a href="images/Graph_SAR_paper.pdf" class="document-link" target="_blank" rel="noopener noreferrer" aria-label="View the Graph SAR research paper">View Paper</a>
+                            <a href="images/Graph_SAR_presentation.pdf" class="document-link" target="_blank" rel="noopener noreferrer" aria-label="View the Graph SAR presentation">View Presentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
     <div id="future-plans" class="tab-content">
         <section>
             <h2>Future Plans: Research in Applied Mathematics</h2>
