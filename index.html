@@ -546,7 +546,9 @@
             <p>
                 My interest in this area has already influenced my coursework and independent
                 exploration. In particular, my
-                <a href="#graph-sar-project">Graph SAR class project</a>
+                <a href="#graph-sar-project" onclick="goToGraphSarProject(event)">
+                    Graph SAR class project
+                </a>
                 introduced me to graph search theory and its connections to search-and-rescue
                 applications.
             </p>
@@ -582,6 +584,24 @@
             document.getElementById('main-nav').classList.remove('open');
 
             window.scrollTo(0, 0);
+        }
+        function goToGraphSarProject(event) {
+            event.preventDefault();
+        
+            // First, activate the Research tab
+            showTab('research');
+        
+            // Then scroll to the Graph SAR project
+            const project = document.getElementById('graph-sar-project');
+        
+            if (project) {
+                requestAnimationFrame(() => {
+                    project.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                });
+            }
         }
 
         document.getElementById('nav-toggle').addEventListener('click', function() {
