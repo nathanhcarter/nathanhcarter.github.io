@@ -136,7 +136,7 @@
     .tab-content {
         display: none;
     }
-    
+
     .tab-content.active {
         display: block;
     }
@@ -828,7 +828,7 @@
     }
 }
 
-    
+
 
 /* =========================================================
    CODE & COMPUTATIONAL PROJECTS
@@ -1525,7 +1525,7 @@
         <section id="professional-experience">
             <h3>Professional & Research Experience</h3>
             <hr>
-        
+
             <div class="experience-item">
                 <strong>James Madison University</strong> — <em>Learning Assistant</em>
                 <br>
@@ -1537,7 +1537,7 @@
                     problems, and strengthen their mathematical skills.
                 </p>
             </div>
-        
+
             <div class="experience-item">
                 <strong>James Madison University ·
                     <a href="https://zevwoodstock.github.io/oatlab/" target="_blank"
@@ -1553,7 +1553,7 @@
                     applications to signal recovery.
                 </p>
             </div>
-        
+
             <div class="experience-item">
                 <strong>CGI</strong> — <em>DevOps Engineer Intern</em>
                 <br>
@@ -1566,7 +1566,7 @@
                     and implementation fixes.
                 </p>
             </div>
-        
+
             <div class="experience-item">
                 <strong>CGI</strong> — <em>Software Development Intern</em>
                 <br>
@@ -1581,7 +1581,7 @@
                     initiatives.
                 </p>
             </div>
-        
+
             <div class="experience-item">
                 <strong>James Madison University</strong> —
                 <em>Undergraduate Student Researcher</em>
@@ -1812,56 +1812,57 @@ ALGORITHMS = [
             </div>
 
             <div class="code-results">
-                <h3 class="code-section-label">Numerical results</h3>
+            <h3 class="code-section-label">Numerical results</h3>
                 <p class="code-results-intro">
-                    These are the three figures I recommend featuring from the test suite.
-                    Replace each placeholder with the corresponding generated output.
+                    Experimental results comparing the performance, optimality,
+                    and convergence behavior of the three coordinate descent methods.
                 </p>
+
                 <div class="code-figure-grid">
+
                     <article class="code-figure-card">
-                        <div class="code-figure-placeholder" aria-label="Image placeholder for runtime comparison">
-                            <svg viewBox="0 0 190 66" role="img" aria-label="Illustrative bar chart placeholder">
-                                <path d="M12 4 V56 H182" fill="none" stroke="#a996c2" stroke-width="1.5"/>
-                                <rect x="28" y="32" width="16" height="24" rx="2" fill="#4e2a84" opacity=".8"/>
-                                <rect x="50" y="17" width="16" height="39" rx="2" fill="#f2a900" opacity=".9"/>
-                                <rect x="72" y="39" width="16" height="17" rx="2" fill="#8c70aa"/>
-                                <rect x="108" y="26" width="16" height="30" rx="2" fill="#4e2a84" opacity=".8"/>
-                                <rect x="130" y="11" width="16" height="45" rx="2" fill="#f2a900" opacity=".9"/>
-                                <rect x="152" y="35" width="16" height="21" rx="2" fill="#8c70aa"/>
-                            </svg>
-                            <strong>Upload runtime comparison</strong>
-                            <code>slop-runtime-comparison.png</code>
-                        </div>
+                        <img
+                            src="images/code-projects/runtime-comparison.png"
+                            alt="Runtime comparison across coordinate descent algorithms"
+                            loading="lazy"
+                            style="width:100%; height:180px; object-fit:contain; background:#fff; border-radius:9px;"
+                        >
                         <h3>Runtime comparison</h3>
-                        <p>Median runtime across feature-correlation settings, with interquartile ranges.</p>
+                        <p>
+                            Median computational runtime across feature-correlation
+                            settings, with interquartile ranges.
+                        </p>
                     </article>
+
                     <article class="code-figure-card">
-                        <div class="code-figure-placeholder" aria-label="Image placeholder for KKT comparison">
-                            <svg viewBox="0 0 190 66" role="img" aria-label="Illustrative logarithmic line chart placeholder">
-                                <path d="M12 5 V56 H182" fill="none" stroke="#a996c2" stroke-width="1.5"/>
-                                <path d="M15 12 C42 14 48 22 69 29 S104 42 124 46 S157 50 179 52" fill="none" stroke="#4e2a84" stroke-width="2.5"/>
-                                <path d="M15 8 C38 17 50 30 72 35 S111 44 132 49 S160 52 179 54" fill="none" stroke="#d19a16" stroke-width="2.5" stroke-dasharray="4 3"/>
-                            </svg>
-                            <strong>Upload KKT comparison</strong>
-                            <code>slop-kkt-comparison.png</code>
-                        </div>
+                        <img
+                            src="images/code-projects/kkt-comparison.png"
+                            alt="KKT residual comparison across coordinate descent algorithms"
+                            loading="lazy"
+                            style="width:100%; height:180px; object-fit:contain; background:#fff; border-radius:9px;"
+                        >
                         <h3>KKT residual comparison</h3>
-                        <p>Final optimality residuals across methods and correlation settings.</p>
+                        <p>
+                            Final optimality residuals across methods and
+                            correlation settings, evaluating solution accuracy.
+                        </p>
                     </article>
+
                     <article class="code-figure-card">
-                        <div class="code-figure-placeholder" aria-label="Image placeholder for convergence trace">
-                            <svg viewBox="0 0 190 66" role="img" aria-label="Illustrative convergence curves placeholder">
-                                <path d="M12 5 V56 H182" fill="none" stroke="#a996c2" stroke-width="1.5"/>
-                                <path d="M15 10 C28 12 32 37 49 40 S88 47 179 53" fill="none" stroke="#4e2a84" stroke-width="2.3"/>
-                                <path d="M15 10 C34 20 38 32 56 35 S97 46 179 51" fill="none" stroke="#d19a16" stroke-width="2.3" stroke-dasharray="4 3"/>
-                                <path d="M15 10 C25 28 38 42 63 45 S114 50 179 55" fill="none" stroke="#78966c" stroke-width="2.3" stroke-dasharray="2 3"/>
-                            </svg>
-                            <strong>Upload convergence trace</strong>
-                            <code>slop-convergence-rho-0.50.png</code>
-                        </div>
+                        <img
+                            src="images/code-projects/convergence-rho-0.50.png"
+                            alt="Convergence comparison for coordinate descent methods at correlation 0.50"
+                            loading="lazy"
+                            style="width:100%; height:180px; object-fit:contain; background:#fff; border-radius:9px;"
+                        >
                         <h3>Convergence trace</h3>
-                        <p>Objective difference over coordinate updates for one representative correlation setting.</p>
+                        <p>
+                            Objective difference over coordinate updates
+                            for a representative feature-correlation setting
+                            (ρ = 0.50).
+                        </p>
                     </article>
+
                 </div>
             </div>
 
