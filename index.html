@@ -828,6 +828,292 @@
     }
 }
 
+    
+
+/* =========================================================
+   CODE & COMPUTATIONAL PROJECTS
+   Scoped to #code to preserve the existing page styles.
+   ========================================================= */
+#code .code-hero {
+    margin: 2rem 0 1.6rem;
+    padding: clamp(1.5rem, 4vw, 2.8rem);
+    border: 1px solid rgba(78, 42, 132, 0.13);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 88% 8%, rgba(242, 169, 0, 0.17), transparent 31%),
+        linear-gradient(135deg, #ffffff 0%, #f4edfc 100%);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+#code .code-hero::after {
+    content: "{ }";
+    position: absolute;
+    right: 1.8rem;
+    bottom: -2.2rem;
+    color: rgba(78, 42, 132, 0.07);
+    font: 800 clamp(7rem, 16vw, 12rem)/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    pointer-events: none;
+}
+#code .code-hero-content { position: relative; z-index: 1; max-width: 760px; }
+#code .code-eyebrow {
+    margin: 0 0 .55rem;
+    color: #8765a8;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+#code .code-hero h1 {
+    margin: 0 0 .7rem;
+    color: var(--primary);
+    font-size: clamp(2rem, 5vw, 3.15rem);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+}
+#code .code-hero p:last-of-type {
+    max-width: 700px;
+    margin: 0;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+#code .code-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .85rem;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+#code .code-overview-item {
+    padding: .9rem 1rem;
+    border: 1px solid rgba(78, 42, 132, .11);
+    border-radius: 13px;
+    background: rgba(255,255,255,.78);
+}
+#code .code-overview-item strong { display: block; color: var(--primary); font-size: 1.12rem; }
+#code .code-overview-item span { color: var(--text-light); font-size: .78rem; }
+#code .code-project-card {
+    margin-bottom: 1.7rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid rgba(78, 42, 132, .11);
+    border-radius: 21px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+#code .code-project-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-bottom: .55rem;
+}
+#code .code-project-kicker {
+    color: #8765a8;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+#code .code-project-status {
+    padding: .3rem .65rem;
+    border-radius: 999px;
+    background: rgba(78, 42, 132, .08);
+    color: var(--primary);
+    font-size: .72rem;
+    font-weight: 750;
+}
+#code .code-project-card h2 {
+    margin: 0 0 .4rem;
+    padding: 0;
+    border: 0;
+    color: var(--primary);
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    letter-spacing: -.025em;
+}
+#code .code-project-subtitle {
+    margin: 0 0 1.25rem;
+    color: var(--text-light);
+    font-weight: 650;
+}
+#code .code-project-lead {
+    color: var(--text-light);
+    margin: 0 0 1rem;
+    line-height: 1.8;
+}
+#code .code-project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+    gap: 1.25rem;
+    align-items: stretch;
+}
+#code .code-project-copy { min-width: 0; }
+#code .code-section-label {
+    margin: 1.15rem 0 .65rem;
+    color: var(--primary);
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+#code .code-method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .65rem;
+    margin-top: .8rem;
+}
+#code .code-method {
+    padding: .85rem;
+    border: 1px solid rgba(78, 42, 132, .11);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fff, #faf7ff);
+}
+#code .code-method strong { display: block; color: var(--primary); font-size: .86rem; line-height: 1.35; }
+#code .code-method span { display: block; margin-top: .35rem; color: var(--text-light); font-size: .76rem; line-height: 1.5; }
+#code .code-tech-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+#code .code-tech-tags span {
+    padding: .35rem .6rem;
+    border-radius: 8px;
+    background: rgba(78, 42, 132, .075);
+    color: var(--text-light);
+    font-size: .75rem;
+    font-weight: 650;
+}
+#code .code-config-panel {
+    min-width: 0;
+    padding: 1.15rem;
+    border-radius: 16px;
+    background: #211a30;
+    color: #f4edf9;
+    box-shadow: 0 12px 25px rgba(31, 22, 44, .15);
+}
+#code .code-config-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .9rem;
+    padding-bottom: .7rem;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+}
+#code .code-config-head strong { font-size: .84rem; }
+#code .code-config-head span { color: #c7b5d9; font-size: .7rem; }
+#code .code-config-panel pre {
+    margin: 0;
+    overflow-x: auto;
+    color: #e7dfef;
+    font: .78rem/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre;
+}
+#code .code-config-panel .code-comment { color: #b9a7ce; }
+#code .code-config-caption { margin: .8rem 0 0; color: #c7b5d9; font-size: .73rem; line-height: 1.5; }
+#code .code-results {
+    margin-top: 1.55rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(78, 42, 132, .11);
+}
+#code .code-results-intro { margin: -.2rem 0 1rem; color: var(--text-light); font-size: .9rem; }
+#code .code-figure-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .8rem;
+}
+#code .code-figure-card {
+    min-width: 0;
+    padding: .75rem;
+    border: 1px solid rgba(78, 42, 132, .12);
+    border-radius: 13px;
+    background: #fcfaff;
+}
+#code .code-figure-card h3 { margin: .65rem 0 .25rem; color: var(--primary); font-size: .91rem; }
+#code .code-figure-card p { margin: 0; color: var(--text-light); font-size: .76rem; line-height: 1.5; }
+#code .code-figure-placeholder {
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .8rem;
+    border: 1px dashed rgba(78, 42, 132, .27);
+    border-radius: 9px;
+    background: linear-gradient(145deg, #f7f2fc, #fffaf0);
+    color: #80659d;
+    text-align: center;
+}
+#code .code-figure-placeholder svg { width: 100%; max-width: 190px; height: 66px; }
+#code .code-figure-placeholder strong { font-size: .76rem; }
+#code .code-figure-placeholder code { color: #80659d; font-size: .65rem; overflow-wrap: anywhere; }
+#code .code-project-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
+#code .code-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .65rem .95rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: .84rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease;
+}
+#code .code-action:hover { transform: translateY(-2px); background: #68449b; }
+#code .code-action.secondary { background: rgba(78, 42, 132, .09); color: var(--primary); }
+#code .code-action.secondary:hover { background: rgba(242, 169, 0, .22); }
+#code .code-action.pending { background: #f2edf7; color: #78658b; border: 1px dashed #c8b8d8; cursor: default; }
+#code .code-collaboration-note {
+    margin: 1rem 0 0;
+    padding: .8rem 1rem;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    background: rgba(242, 169, 0, .075);
+    color: var(--text-light);
+    font-size: .82rem;
+}
+#code .stats-figure-stack { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
+#code .stats-figure {
+    margin: 0;
+    padding: .75rem;
+    border: 1px solid rgba(78, 42, 132, .12);
+    border-radius: 14px;
+    background: #fff;
+}
+#code .stats-figure a { display: block; }
+#code .stats-figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+#code .stats-figure figcaption { padding: .65rem .2rem .1rem; color: var(--text-light); font-size: .8rem; }
+#code .code-bottom-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 17px;
+    background: linear-gradient(110deg, rgba(78, 42, 132, .09), rgba(242, 169, 0, .10));
+}
+#code .code-bottom-card h2 { margin: 0 0 .25rem; padding: 0; border: 0; font-size: 1.15rem; color: var(--primary); }
+#code .code-bottom-card p { margin: 0; color: var(--text-light); font-size: .86rem; }
+#code a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 850px) {
+    #code .code-project-grid { grid-template-columns: 1fr; }
+    #code .code-figure-grid { grid-template-columns: 1fr; }
+    #code .code-figure-placeholder { min-height: 110px; }
+}
+@media (max-width: 768px) {
+    #code .code-overview { grid-template-columns: 1fr; }
+    #code .code-method-grid { grid-template-columns: 1fr; }
+    #code .code-project-links { flex-direction: column; }
+    #code .code-action { text-align: center; }
+    #code .code-bottom-card { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #code *, #code *::before, #code *::after { transition-duration: .01ms !important; }
+}
+
     </style>
     </head>
     <body>
@@ -842,6 +1128,7 @@
             <a href="#home" onclick="showTab('home'); return false;" id="link-home">🏠 Home</a>
             <a href="#about" onclick="showTab('about'); return false;" id="link-about">🐾 About Me</a>
             <a href="#research" onclick="showTab('research'); return false;" id="link-research">🔬 Research</a>
+            <a href="#code" onclick="showTab('code'); return false;" id="link-code">💻 Code &amp; Projects</a>
             <a href="#future-plans" onclick="showTab('future-plans'); return false;" id="link-future-plans">🌱 Future Plans</a>
             <a href="#contact" onclick="showTab('contact'); return false;" id="link-contact">📞 Contact</a>
         </nav>
@@ -1426,6 +1713,225 @@
             </div>
         </section>
     </div>
+
+
+    <div id="code" class="tab-content">
+        <header class="code-hero">
+            <div class="code-hero-content">
+                <p class="code-eyebrow">Code &amp; Computational Projects</p>
+                <h1>From Mathematical Ideas to Working Code</h1>
+                <p>
+                    Selected computational work connecting mathematical theory,
+                    statistical modeling, algorithm development, and numerical
+                    experimentation. These projects highlight both the questions
+                    behind the work and the tools used to investigate them.
+                </p>
+            </div>
+            <div class="code-overview" aria-label="Portfolio overview">
+                <div class="code-overview-item"><strong>02</strong><span>Featured research projects</span></div>
+                <div class="code-overview-item"><strong>Optimization + Statistics</strong><span>Two complementary areas of computational work</span></div>
+                <div class="code-overview-item"><strong>Research-led</strong><span>Implementation, analysis, and collaboration</span></div>
+            </div>
+        </header>
+
+        <!-- PROJECT 01: SLOP -->
+        <section class="code-project-card" id="slop-code-project">
+            <div class="code-project-topline">
+                <span class="code-project-kicker">Project 01 · Optimization</span>
+                <span class="code-project-status">Collaborative project</span>
+            </div>
+            <h2>Coordinate Descent for LASSO</h2>
+            <p class="code-project-subtitle">Cyclic, age-weighted Gauss–Southwell, and inertial methods</p>
+
+            <div class="code-project-grid">
+                <div class="code-project-copy">
+                    <p class="code-project-lead">
+                        The Semester-Long Optimization Project investigated how different
+                        coordinate-selection and update strategies affect the solution of
+                        LASSO optimization problems. We implemented a cyclic baseline and
+                        two alternative Gauss–Southwell approaches, then compared their
+                        numerical behavior across synthetic problems with varying feature
+                        correlation.
+                    </p>
+                    <p>
+                        The work combines algorithm implementation with theoretical
+                        investigation and a reproducible testing framework. The experiments
+                        track computational cost, objective accuracy, and KKT residuals rather
+                        than relying on runtime alone.
+                    </p>
+                    <h3 class="code-section-label">Methods implemented</h3>
+                    <div class="code-method-grid">
+                        <div class="code-method">
+                            <strong>Cyclic coordinate descent</strong>
+                            <span>Baseline method updating coordinates in a fixed order.</span>
+                        </div>
+                        <div class="code-method">
+                            <strong>Age-weighted GS</strong>
+                            <span>Combines proximal-gradient magnitude with time since a coordinate was selected.</span>
+                        </div>
+                        <div class="code-method">
+                            <strong>Inertial GS</strong>
+                            <span>Adds a coordinate-specific inertial displacement to the selected update.</span>
+                        </div>
+                    </div>
+                    <div class="code-tech-tags" aria-label="Project topics">
+                        <span>Python</span><span>LASSO</span><span>Coordinate Descent</span>
+                        <span>Numerical Optimization</span><span>Experimental Analysis</span>
+                    </div>
+                    <p class="code-collaboration-note">
+                        Co-developed with Kolbi Lee. The public repository includes the project
+                        code, paper, presentation, and experiment outputs.
+                    </p>
+                </div>
+
+                <aside class="code-config-panel" aria-label="Experiment configuration excerpt">
+                    <div class="code-config-head">
+                        <strong>Experiment configuration</strong>
+                        <span>experiment driver</span>
+                    </div>
+                    <pre><span class="code-comment"># Problem dimensions</span>
+SAMPLES = 1500
+FEATURES = 5000
+TRUE_NONZEROS = 100
+
+<span class="code-comment"># Correlation settings</span>
+RHO_VALUES = [0.0, 0.1, ..., 0.9]
+
+<span class="code-comment"># Solver settings</span>
+TOLERANCE = 1e-4
+AGE_WEIGHT = 1.0
+MOMENTUM_BETA = 0.5
+
+<span class="code-comment"># Methods compared</span>
+ALGORITHMS = [
+    "Age-weighted GS",
+    "Cyclic CD",
+    "Inertial GS"
+]</pre>
+                    <p class="code-config-caption">
+                        Actual configuration values from the uploaded experiment driver.
+                        The test suite uses a shared coordinate-update budget and checks
+                        each result against a high-accuracy scikit-learn reference.
+                    </p>
+                </aside>
+            </div>
+
+            <div class="code-results">
+                <h3 class="code-section-label">Numerical results</h3>
+                <p class="code-results-intro">
+                    These are the three figures I recommend featuring from the test suite.
+                    Replace each placeholder with the corresponding generated output.
+                </p>
+                <div class="code-figure-grid">
+                    <article class="code-figure-card">
+                        <div class="code-figure-placeholder" aria-label="Image placeholder for runtime comparison">
+                            <svg viewBox="0 0 190 66" role="img" aria-label="Illustrative bar chart placeholder">
+                                <path d="M12 4 V56 H182" fill="none" stroke="#a996c2" stroke-width="1.5"/>
+                                <rect x="28" y="32" width="16" height="24" rx="2" fill="#4e2a84" opacity=".8"/>
+                                <rect x="50" y="17" width="16" height="39" rx="2" fill="#f2a900" opacity=".9"/>
+                                <rect x="72" y="39" width="16" height="17" rx="2" fill="#8c70aa"/>
+                                <rect x="108" y="26" width="16" height="30" rx="2" fill="#4e2a84" opacity=".8"/>
+                                <rect x="130" y="11" width="16" height="45" rx="2" fill="#f2a900" opacity=".9"/>
+                                <rect x="152" y="35" width="16" height="21" rx="2" fill="#8c70aa"/>
+                            </svg>
+                            <strong>Upload runtime comparison</strong>
+                            <code>slop-runtime-comparison.png</code>
+                        </div>
+                        <h3>Runtime comparison</h3>
+                        <p>Median runtime across feature-correlation settings, with interquartile ranges.</p>
+                    </article>
+                    <article class="code-figure-card">
+                        <div class="code-figure-placeholder" aria-label="Image placeholder for KKT comparison">
+                            <svg viewBox="0 0 190 66" role="img" aria-label="Illustrative logarithmic line chart placeholder">
+                                <path d="M12 5 V56 H182" fill="none" stroke="#a996c2" stroke-width="1.5"/>
+                                <path d="M15 12 C42 14 48 22 69 29 S104 42 124 46 S157 50 179 52" fill="none" stroke="#4e2a84" stroke-width="2.5"/>
+                                <path d="M15 8 C38 17 50 30 72 35 S111 44 132 49 S160 52 179 54" fill="none" stroke="#d19a16" stroke-width="2.5" stroke-dasharray="4 3"/>
+                            </svg>
+                            <strong>Upload KKT comparison</strong>
+                            <code>slop-kkt-comparison.png</code>
+                        </div>
+                        <h3>KKT residual comparison</h3>
+                        <p>Final optimality residuals across methods and correlation settings.</p>
+                    </article>
+                    <article class="code-figure-card">
+                        <div class="code-figure-placeholder" aria-label="Image placeholder for convergence trace">
+                            <svg viewBox="0 0 190 66" role="img" aria-label="Illustrative convergence curves placeholder">
+                                <path d="M12 5 V56 H182" fill="none" stroke="#a996c2" stroke-width="1.5"/>
+                                <path d="M15 10 C28 12 32 37 49 40 S88 47 179 53" fill="none" stroke="#4e2a84" stroke-width="2.3"/>
+                                <path d="M15 10 C34 20 38 32 56 35 S97 46 179 51" fill="none" stroke="#d19a16" stroke-width="2.3" stroke-dasharray="4 3"/>
+                                <path d="M15 10 C25 28 38 42 63 45 S114 50 179 55" fill="none" stroke="#78966c" stroke-width="2.3" stroke-dasharray="2 3"/>
+                            </svg>
+                            <strong>Upload convergence trace</strong>
+                            <code>slop-convergence-rho-0.50.png</code>
+                        </div>
+                        <h3>Convergence trace</h3>
+                        <p>Objective difference over coordinate updates for one representative correlation setting.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="code-project-links">
+                <a class="code-action" href="images/SLOP_paper.pdf" target="_blank" rel="noopener noreferrer">Read project paper →</a>
+                <a class="code-action secondary" href="images/SLOP_presentation.pdf" target="_blank" rel="noopener noreferrer">View presentation</a>
+                <a class="code-action secondary" href="https://github.com/nathanhcarter/AgeWeighted-Interial-CoordinateDescent" target="_blank" rel="noopener noreferrer">View source repository ↗</a>
+            </div>
+        </section>
+
+        <!-- PROJECT 02: STATISTICAL RESEARCH -->
+        <section class="code-project-card" id="statistics-code-project">
+            <div class="code-project-topline">
+                <span class="code-project-kicker">Project 02 · Probability &amp; Statistics</span>
+                <span class="code-project-status">Research collaboration</span>
+            </div>
+            <h2>Normal Mixture Density Estimation for Major U.S. Stocks</h2>
+            <p class="code-project-subtitle">A four-year empirical study</p>
+            <p class="code-project-lead">
+                This research examines normal mixture density estimation in an empirical
+                study of five major U.S. stocks. The figures below are the five-stock
+                comparison grids used in the research presentation, shown in their original
+                form so the individual panels and legends remain together.
+            </p>
+            <div class="code-tech-tags" aria-label="Project topics">
+                <span>R</span><span>Statistical Modeling</span><span>Density Estimation</span>
+                <span>Normal Mixture Models</span><span>Empirical Analysis</span>
+            </div>
+
+            <div class="stats-figure-stack">
+                <figure class="stats-figure">
+                    <a href="images/code-projects/statistics-oos-predict.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size OOS Predict figure">
+                        <img src="images/code-projects/statistics-oos-predict.webp" alt="Five-panel density comparison figure titled OOS Predict, showing AAPL, UAL, XOM, AMZN, and JNJ." loading="lazy">
+                    </a>
+                    <figcaption><strong>Out-of-sample prediction (OOS Predict).</strong> Five-stock grid from the presentation. Select the figure to open the full-size image.</figcaption>
+                </figure>
+                <figure class="stats-figure">
+                    <a href="images/code-projects/statistics-ccr-analysis.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size CCR Analysis figure">
+                        <img src="images/code-projects/statistics-ccr-analysis.webp" alt="Five-panel density comparison figure titled CCR Analysis, showing AAPL, UAL, XOM, AMZN, and JNJ." loading="lazy">
+                    </a>
+                    <figcaption><strong>CCR Analysis.</strong> Five-stock grid from the presentation. Select the figure to open the full-size image.</figcaption>
+                </figure>
+            </div>
+            <div class="code-project-links">
+                <a class="code-action" href="images/JMU_Stats_Research.pdf" target="_blank" rel="noopener noreferrer">View research presentation →</a>
+                <a class="code-action secondary" href="https://github.com/nathanhcarter/MixtureModelResearch" target="_blank" rel="noopener noreferrer">View source repository ↗</a>
+            </div>
+            <p class="code-collaboration-note">
+                Attribution: Dr. Hasan Hamdan developed the NVMunmix logic and underlying
+                methodology. Nathan Carter developed and implemented the Gibbs sampler,
+                the Bayesian-versus-EM-versus-NVM comparison framework, and the empirical
+                stock analysis, as documented in the repository README.
+            </p>
+        </section>
+
+        <section class="code-bottom-card">
+            <div>
+                <h2>More code and ongoing work</h2>
+                <p>Explore my GitHub profile for additional computational work and updates.</p>
+            </div>
+            <a class="code-action" href="https://github.com/nathanhcarter" target="_blank" rel="noopener noreferrer">Visit GitHub profile →</a>
+        </section>
+    </div>
+
+
     <div id="future-plans" class="tab-content">
         <section>
             <h2>Future Plans: Research in Operations Research and Applied Mathematics</h2>
